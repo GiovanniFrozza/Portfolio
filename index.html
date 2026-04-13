@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="GioSystems-Mark.svg" />
 </head>
 <body>
 
@@ -15,9 +16,19 @@
 
 <nav id="nav">
   <div class="wrap nav-wrap">
-    <a href="#hero" class="logo">
-      <div class="logo-pulse"></div>
-      Gio<em>systems</em>
+    <a href="#hero" class="logo" aria-label="GioSystems">
+      <svg class="logo-svg" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(10, 10)">
+          <path d="M20 4L6 11.5V28.5L20 36L34 28.5V11.5L20 4Z" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 4V20M20 20L6 11.5M20 20L34 11.5" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 20V36" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 20L34 11.5V28.5L20 36V20Z" fill="rgba(56,189,248,0.1)"/>
+          <circle cx="20" cy="20" r="4" fill="#38BDF8"/>
+        </g>
+        <text x="60" y="36" font-family="system-ui,-apple-system,sans-serif" font-size="24" fill="#F8FAFC">
+          <tspan font-weight="700">Gio</tspan><tspan font-weight="300">Systems</tspan>
+        </text>
+      </svg>
     </a>
     <ul class="nav-menu" id="nav-menu">
       <li><a href="#about"        data-i18n="nav.about">About</a></li>
@@ -95,11 +106,9 @@
     <div class="about-grid">
       <div class="reveal">
         <div class="sec-tag"   data-i18n="about.tag">About Me</div>
-        <h2 class="sec-title" data-i18n="about.title">Olá! Sou Desenvolvedor<br/>Full-Stack &amp; Engenheiro de Software</h2>
-        <h3 style="font-size:16px;color:var(--cyan);font-weight:500;margin:10px 0 18px;" data-i18n="about.sub">Código que resolve problemas reais</h3>
+        <h2 class="sec-title" data-i18n="about.title">Olá! Sou Giovanni,<br/>desenvolvedor Full-Stack</h2>
         <div class="about-text">
-          <p data-i18n="about.p1">Tenho 29 anos e trabalho como desenvolvedor de software há 5 anos, atuando também como autônomo em projetos sob demanda. Sou graduado em Engenharia de Software pela PUCRS.</p>
-          <p data-i18n="about.p2">Trabalho com desenvolvimento full-stack — Java/Spring Boot no back-end e React no front-end — com experiência em diversas stacks, incluindo ColdFusion, ASP Clássico, bancos Oracle e PostgreSQL. Recentemente entreguei o <strong style="color:var(--cyan)">Conexão Treinamento</strong>, uma aplicação web completa para academias com módulos de agendamento de alunos, controle financeiro e relatórios.</p>
+          <p data-i18n="about.p1">Desenvolvedor Full-Stack e Engenheiro de Software (PUCRS) com 5 anos de experiência na criação de soluções web sob medida. Especialista no ecossistema Java/Spring Boot e React, possuo também conhecimento em bancos de dados (Oracle, PostgreSQL) e manutenção de sistemas legados. Atuo com autonomia no ciclo completo de desenvolvimento, entregando plataformas práticas e orientadas a resultados, como o sistema de gestão <strong style="color:var(--cyan)">Conexão Treinamento</strong>, focado na otimização operacional e financeira de academias.</p>
         </div>
         <div class="about-stats">
           <div class="stat-item">
@@ -124,13 +133,6 @@
             <div class="stat-num">2<small style="font-size:22px">+</small></div>
             <div class="stat-label" data-i18n="about.stat3">Projetos<br/>Entregues</div>
           </div>
-        </div>
-      </div>
-      <div class="about-img-side reveal" style="transition-delay:.15s">
-        <div class="about-img-card" style="font-size:0;overflow:hidden;">
-          <img src="https://media.licdn.com/dms/image/v2/D4D03AQGsSF6nUgj4ZQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1718314116631?e=1777507200&v=beta&t=pHXA4nxVcKVyWKDSpf5cCXGwrrpdn-eu02gzDCA1QQg" alt="Giovanni Frozza" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
-          <div class="about-badge b1" data-i18n="about.badge1">🏆 Desenvolvedor Full-Stack</div>
-          <div class="about-badge b2" data-i18n="about.badge2">⚡ Java · React · Spring</div>
         </div>
       </div>
     </div>
@@ -332,7 +334,20 @@
 
 <footer>
   <div class="wrap">
-    <a href="#hero" class="footer-logo">Gio<em>systems</em></a>
+    <a href="#hero" class="footer-logo" aria-label="GioSystems">
+      <svg class="logo-svg" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(10, 10)">
+          <path d="M20 4L6 11.5V28.5L20 36L34 28.5V11.5L20 4Z" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 4V20M20 20L6 11.5M20 20L34 11.5" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 20V36" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 20L34 11.5V28.5L20 36V20Z" fill="rgba(56,189,248,0.1)"/>
+          <circle cx="20" cy="20" r="4" fill="#38BDF8"/>
+        </g>
+        <text x="60" y="36" font-family="system-ui,-apple-system,sans-serif" font-size="24" fill="#F8FAFC">
+          <tspan font-weight="700">Gio</tspan><tspan font-weight="300">Systems</tspan>
+        </text>
+      </svg>
+    </a>
     <div class="footer-links-row">
       <a href="#about"        data-i18n="nav.about">About</a>
       <a href="#resume"       data-i18n="nav.resume">Resume</a>

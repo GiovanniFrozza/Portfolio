@@ -1,0 +1,14 @@
+GioSystems Brand Guidelines
+===========================
+
+Typography
+----------
+Font Family: sans-serif (system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial)
+Weights: Bold (700) for "Gio", Light (300) for "Systems"
+
+Brand Colors
+------------
+Primary Dark (Slate 900): #0F172A
+Primary Blue (Blue 600):  #2563EB
+Accent Blue (Sky 400):    #38BDF8
+Primary Light (Slate 50): #F8FAFC

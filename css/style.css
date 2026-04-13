@@ -1,6 +1,12 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+  /* GioSystems Brand Colors */
+  --brand-dark:    #0F172A;
+  --brand-blue:    #2563EB;
+  --brand-accent:  #38BDF8;
+  --brand-light:   #F8FAFC;
+
   --cyan:      #00d4ff;
   --cyan-dim:  rgba(0,212,255,.18);
   --cyan-glow: rgba(0,212,255,.35);
@@ -40,9 +46,8 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 16px 0; transition: background var(--tr), backdrop-filter var(--tr), border-color var(--tr); border-bottom: 1px solid transparent; }
 #nav.scrolled { background: rgba(7,7,17,.88); backdrop-filter: blur(22px); border-color: var(--border); }
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
-.logo { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 6px; }
-.logo em { font-style: normal; color: var(--cyan); text-shadow: 0 0 14px var(--cyan); }
-.logo-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: blink 1.6s ease-in-out infinite; }
+.logo { text-decoration: none; display: flex; align-items: center; }
+.logo-svg { height: 38px; width: auto; }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .nav-menu { display: flex; align-items: center; gap: 32px; list-style: none; }
 .nav-menu a { color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--tr); }
@@ -102,7 +107,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 @keyframes scrollDown { from{transform:translateY(0)} to{transform:translateY(7px);opacity:.3} }
 
 /* ── ABOUT ── */
-#about .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+#about .about-grid { display: grid; grid-template-columns: 1fr; gap: 0; max-width: 720px; }
 .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
 .about-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 0; margin-top: 32px; border-top: 1px solid var(--border); padding-top: 32px; }
 .stat-item { text-align: center; flex: 1; min-width: 90px; }
@@ -192,8 +197,8 @@ textarea { resize: none; }
 
 /* ── FOOTER ── */
 footer { border-top: 1px solid var(--border); padding: 36px 0; text-align: center; position: relative; z-index: 2; }
-.footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--white); text-decoration: none; display: inline-block; margin-bottom: 16px; }
-.footer-logo em { font-style: normal; color: var(--cyan); }
+.footer-logo { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; opacity: .85; transition: opacity var(--tr); }
+.footer-logo:hover { opacity: 1; }
 .footer-links-row { display: flex; gap: 28px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
 .footer-links-row a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color var(--tr); }
 .footer-links-row a:hover { color: var(--white); }
