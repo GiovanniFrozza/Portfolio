@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" id="root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giovanni Frozza — Desenvolvedor Full-Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cyan:      #00d4ff;
+      --cyan-dim:  rgba(0,212,255,.18);
+      --cyan-glow: rgba(0,212,255,.35);
+      --green:     #39ff14;
+      --bg:        #070711;
+      --bg2:       #0c0c1a;
+      --card:      rgba(255,255,255,.03);
+      --border:    rgba(255,255,255,.07);
+      --text:      #c8d0e0;
+      --white:     #ffffff;
+      --muted:     #7a8599;
+      --radius:    12px;
+      --tr:        .3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 4px; }
+
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    .wrap    { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+    .section { padding: 90px 0; position: relative; z-index: 2; }
+    .sec-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+    .sec-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px,3.8vw,40px); font-weight: 700; color: var(--white); line-height: 1.2; }
+    .sec-sub { color: var(--muted); margin-top: 12px; max-width: 500px; line-height: 1.7; }
+    .center-text { text-align: center; }
+    .center-text .sec-sub { margin: 12px auto 0; }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ── NAV ── */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 16px 0; transition: background var(--tr), backdrop-filter var(--tr), border-color var(--tr); border-bottom: 1px solid transparent; }
+    #nav.scrolled { background: rgba(7,7,17,.88); backdrop-filter: blur(22px); border-color: var(--border); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .logo em { font-style: normal; color: var(--cyan); text-shadow: 0 0 14px var(--cyan); }
+    .logo-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: blink 1.6s ease-in-out infinite; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-menu { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-menu a { color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--tr); }
+    .nav-menu a:hover { color: var(--white); }
+    .nav-hire { padding: 9px 22px; border-radius: 99px; background: transparent; border: 1px solid var(--cyan); color: var(--cyan) !important; font-size: 13px; font-weight: 600; transition: background var(--tr), box-shadow var(--tr) !important; }
+    .nav-hire:hover { background: var(--cyan-dim) !important; box-shadow: 0 0 20px var(--cyan-glow) !important; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center; gap: 2px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      border-radius: 99px; padding: 3px; flex-shrink: 0;
+    }
+    .lang-btn {
+      padding: 5px 11px; border-radius: 99px; border: none;
+      font-size: 11px; font-weight: 700; letter-spacing: .5px;
+      cursor: pointer; transition: all var(--tr);
+      background: transparent; color: var(--muted);
+    }
+    .lang-btn.active {
+      background: var(--cyan); color: #060612;
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+    .lang-btn:not(.active):hover { color: var(--white); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--tr); }
+
+    /* ── HERO ── */
+    #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 80px; position: relative; z-index: 2; }
+    .hero-inner { display: flex; flex-direction: column; align-items: center; }
+    .avatar-zone { position: relative; width: 170px; height: 170px; margin: 0 auto 32px; }
+    .av-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(0,212,255,.3); }
+    .av-ring.r1 { inset: -14px; animation: spin 10s linear infinite; }
+    .av-ring.r1::before { content: ''; position: absolute; top: -3px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    .av-ring.r2 { inset: -28px; border-style: dashed; opacity: .2; animation: spin 20s linear infinite reverse; }
+    .av-img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(0,212,255,.4); box-shadow: 0 0 40px rgba(0,212,255,.25); background: linear-gradient(135deg,#0d1b2e,#0f2a3d); display: flex; align-items: center; justify-content: center; font-size: 64px; overflow: hidden; }
+    .hero-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px,5vw,58px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 8px; }
+    .hero-name span { color: var(--cyan); text-shadow: 0 0 20px var(--cyan-glow); }
+    .hero-role { font-size: 15px; color: var(--muted); margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .role-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); opacity: .5; }
+    .hero-meta { display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 13px; color: var(--muted); margin-bottom: 30px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; align-items: center; gap: 6px; }
+    .hero-meta-item svg { color: var(--cyan); }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+    .btn { padding: 12px 28px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; border: none; display: inline-flex; align-items: center; gap: 8px; transition: all var(--tr); }
+    .btn-cyan { background: var(--cyan); color: #060612; box-shadow: 0 0 24px var(--cyan-glow); }
+    .btn-cyan:hover { box-shadow: 0 0 40px var(--cyan-glow); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+    .hero-socials { display: flex; gap: 12px; justify-content: center; }
+    .social-link { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; text-decoration: none; transition: all var(--tr); }
+    .social-link:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); box-shadow: 0 0 14px var(--cyan-glow); }
+    .scroll-hint { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); opacity: .5; }
+    .scroll-dot { width: 18px; height: 28px; border: 1px solid var(--border); border-radius: 99px; display: flex; justify-content: center; padding-top: 5px; }
+    .scroll-dot::before { content: ''; width: 3px; height: 6px; background: var(--cyan); border-radius: 2px; animation: scrollDown .9s ease-in-out infinite alternate; }
+    @keyframes scrollDown { from{transform:translateY(0)} to{transform:translateY(7px);opacity:.3} }
+
+    /* ── ABOUT ── */
+    #about .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+    .about-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 0; margin-top: 32px; border-top: 1px solid var(--border); padding-top: 32px; }
+    .stat-item { text-align: center; flex: 1; min-width: 90px; }
+    .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700; color: var(--cyan); line-height: 1; text-shadow: 0 0 20px var(--cyan-glow); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .stat-div { width: 1px; height: 40px; background: var(--border); flex-shrink: 0; }
+    .about-img-side { position: relative; }
+    .about-img-card { border-radius: 20px; border: 1px solid var(--border); background: var(--card); aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; font-size: 100px; overflow: hidden; position: relative; }
+    .about-img-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(0,212,255,.06),transparent); }
+    .about-badge { position: absolute; padding: 10px 16px; border-radius: 10px; background: rgba(0,212,255,.1); backdrop-filter: blur(12px); border: 1px solid rgba(0,212,255,.25); font-size: 12px; font-weight: 600; color: var(--white); white-space: nowrap; }
+    .about-badge.b1 { top: 24px; right: -16px; }
+    .about-badge.b2 { bottom: 40px; left: -16px; }
+
+    /* ── RESUME ── */
+    #resume { background: var(--bg2); }
+    .resume-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 52px; }
+    .col-label { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .col-label-bar { width: 3px; height: 18px; border-radius: 2px; background: linear-gradient(var(--cyan),transparent); }
+    .tl { display: flex; flex-direction: column; }
+    .tl-item { display: flex; gap: 18px; padding-bottom: 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-left { display: flex; flex-direction: column; align-items: center; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--cyan); background: var(--bg2); box-shadow: 0 0 8px var(--cyan-glow); margin-top: 4px; }
+    .tl-line { width: 1px; flex: 1; margin-top: 6px; background: linear-gradient(var(--border),transparent); }
+    .tl-item:last-child .tl-line { display: none; }
+    .tl-period { font-size: 11px; letter-spacing: 1px; color: var(--cyan); font-weight: 600; margin-bottom: 4px; }
+    .tl-role { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+    .tl-place { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* ── SERVICES ── */
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 52px; }
+    .svc-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: all var(--tr); position: relative; overflow: hidden; }
+    .svc-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(0,212,255,.05),transparent); opacity: 0; transition: opacity var(--tr); }
+    .svc-card:hover { border-color: rgba(0,212,255,.35); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,212,255,.08); }
+    .svc-card:hover::after { opacity: 1; }
+    .svc-num { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--cyan); letter-spacing: 1px; margin-bottom: 16px; opacity: .6; }
+    .svc-icon { width: 50px; height: 50px; border-radius: 12px; background: var(--cyan-dim); border: 1px solid rgba(0,212,255,.2); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; }
+    .svc-title { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .svc-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .svc-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--cyan); text-decoration: none; margin-top: 18px; transition: gap var(--tr); }
+    .svc-link:hover { gap: 10px; }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { background: var(--bg2); }
+    .pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 52px; }
+    .pf-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all var(--tr); }
+    .pf-card:hover { border-color: rgba(0,212,255,.35); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,212,255,.08); }
+    .pf-thumb { aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; font-size: 56px; position: relative; overflow: hidden; }
+    .pf-overlay { position: absolute; inset: 0; background: rgba(0,212,255,.12); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity var(--tr); }
+    .pf-card:hover .pf-overlay { opacity: 1; }
+    .pf-body { padding: 22px; }
+    .pf-cat { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cyan); margin-bottom: 5px; }
+    .pf-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .pf-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .pf-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .pf-tag { font-size: 11px; padding: 3px 10px; border-radius: 99px; background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(0,212,255,.2); }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 52px; }
+    .testi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: all var(--tr); }
+    .testi-card:hover { border-color: rgba(0,212,255,.25); transform: translateY(-3px); }
+    .testi-quote { font-size: 32px; color: var(--cyan); opacity: .4; line-height: 1; margin-bottom: 12px; }
+    .testi-text { font-size: 14px; color: var(--muted); line-height: 1.75; font-style: italic; margin-bottom: 22px; }
+    .testi-stars { color: #f59e0b; font-size: 12px; letter-spacing: 2px; margin-bottom: 16px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-av { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,var(--cyan),#0086a8); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #060612; }
+    .testi-name { font-size: 14px; font-weight: 700; color: var(--white); }
+    .testi-role-label { font-size: 12px; color: var(--muted); }
+
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-top: 52px; }
+    .cinfo-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+    .cinfo-icon { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; background: var(--cyan-dim); border: 1px solid rgba(0,212,255,.2); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .cinfo-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .cinfo-val { font-size: 15px; color: var(--white); font-weight: 500; }
+    .cinfo-socials { display: flex; gap: 10px; margin-top: 30px; }
+    .form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    input, textarea, select { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color var(--tr); }
+    input:focus, textarea:focus, select:focus { border-color: rgba(0,212,255,.5); box-shadow: 0 0 0 3px rgba(0,212,255,.08); }
+    input::placeholder, textarea::placeholder { color: rgba(122,133,153,.4); }
+    select option { background: #0c0c1a; }
+    textarea { resize: none; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 36px 0; text-align: center; position: relative; z-index: 2; }
+    .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--white); text-decoration: none; display: inline-block; margin-bottom: 16px; }
+    .footer-logo em { font-style: normal; color: var(--cyan); }
+    .footer-links-row { display: flex; gap: 28px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+    .footer-links-row a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color var(--tr); }
+    .footer-links-row a:hover { color: var(--white); }
+    .footer-copy { font-size: 12px; color: rgba(122,133,153,.4); }
+    .footer-copy span { color: var(--cyan); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes spin  { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      #about .about-grid, .resume-cols, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid, .pf-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .about-img-side { display: none; }
+      .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: rgba(7,7,17,.97); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+      .nav-menu.open { display: flex; }
+      .nav-menu li { width: 100%; border-bottom: 1px solid var(--border); }
+      .nav-menu a { display: block; padding: 15px 28px; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero-meta { flex-direction: column; gap: 10px; }
+      .lang-toggle { display: none; } /* shown only in nav on mobile via hamburger area */
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav id="nav">
+  <div class="wrap nav-wrap">
+    <a href="#hero" class="logo">
+      <div class="logo-pulse"></div>
+      Gio<em>systems</em>
+    </a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#about"        data-i18n="nav.about">About</a></li>
+      <li><a href="#resume"       data-i18n="nav.resume">Resume</a></li>
+      <li><a href="#services"     data-i18n="nav.services">Services</a></li>
+      <li><a href="#portfolio"    data-i18n="nav.portfolio">Portfolio</a></li>
+      <li><a href="#contact"      data-i18n="nav.contact">Contact</a></li>
+      <li><a href="#contact" class="nav-hire" data-i18n="nav.hire">Hire Me</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn"        id="btn-pt" onclick="setLang('pt')">PT</button>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="avatar-zone">
+        <div class="av-ring r2"></div>
+        <div class="av-ring r1"></div>
+        <div class="av-img"><img src="https://media.licdn.com/dms/image/v2/D4D03AQGsSF6nUgj4ZQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1718314116631?e=1777507200&v=beta&t=pHXA4nxVcKVyWKDSpf5cCXGwrrpdn-eu02gzDCA1QQg" alt="Giovanni Frozza" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
+      </div>
+
+      <h1 class="hero-name"><span>Giovanni Frozza</span></h1>
+
+      <div class="hero-role">
+        <span data-i18n="hero.role1">Full-Stack Developer</span>
+        <span class="role-sep"></span>
+        <span data-i18n="hero.role2">Software Engineer</span>
+        <span class="role-sep"></span>
+        <span data-i18n="hero.role3">Java · Spring Boot</span>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M16 2v4M8 2v4M4 10h16"/></svg>
+          giovannifrozza470@gmail.com
+        </div>
+        <div class="hero-meta-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Porto Alegre, RS
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#" class="btn btn-cyan">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+          <span data-i18n="hero.cv">View My CV</span>
+        </a>
+        <a href="#contact" class="btn btn-outline" data-i18n="hero.contact">Contact Me</a>
+      </div>
+
+      <div class="hero-socials">
+        <a href="https://www.linkedin.com/in/giovannifrozza/" target="_blank" class="social-link" title="LinkedIn"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com/giovannifrozza/" target="_blank" class="social-link" title="Instagram"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+        <a href="https://wa.me/5551996977727" target="_blank" class="social-link" title="WhatsApp"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    <span data-i18n="hero.scroll">Scroll</span>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="sec-tag"   data-i18n="about.tag">About Me</div>
+        <h2 class="sec-title" data-i18n="about.title">Olá! Sou Desenvolvedor<br/>Full-Stack &amp; Engenheiro de Software</h2>
+        <h3 style="font-size:16px;color:var(--cyan);font-weight:500;margin:10px 0 18px;" data-i18n="about.sub">Código que resolve problemas reais</h3>
+        <div class="about-text">
+          <p data-i18n="about.p1">Tenho 29 anos e trabalho como desenvolvedor de software há 5 anos, atuando também como autônomo em projetos sob demanda. Sou graduado em Engenharia de Software pela PUCRS.</p>
+          <p data-i18n="about.p2">Trabalho com desenvolvimento full-stack — Java/Spring Boot no back-end e React no front-end — com experiência em diversas stacks, incluindo ColdFusion, ASP Clássico, bancos Oracle e PostgreSQL. Recentemente entreguei o <strong style="color:var(--cyan)">Conexão Treinamento</strong>, uma aplicação web completa para academias com módulos de agendamento de alunos, controle financeiro e relatórios.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">5<small style="font-size:22px">+</small></div>
+            <div class="stat-label" data-i18n="about.stat1">Anos em<br/>Desenvolvimento</div>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat-item" style="display:flex;align-items:center;justify-content:center;">
+            <span style="color:var(--cyan);opacity:.5;font-size:20px;">✦</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat-item">
+            <div class="stat-num">10<small style="font-size:22px">+</small></div>
+            <div class="stat-label" data-i18n="about.stat2">Tecnologias<br/>Dominadas</div>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat-item" style="display:flex;align-items:center;justify-content:center;">
+            <span style="color:var(--cyan);opacity:.5;font-size:20px;">✦</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat-item">
+            <div class="stat-num">2<small style="font-size:22px">+</small></div>
+            <div class="stat-label" data-i18n="about.stat3">Projetos<br/>Entregues</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-side reveal" style="transition-delay:.15s">
+        <div class="about-img-card" style="font-size:0;overflow:hidden;"><img src="https://media.licdn.com/dms/image/v2/D4D03AQGsSF6nUgj4ZQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1718314116631?e=1777507200&v=beta&t=pHXA4nxVcKVyWKDSpf5cCXGwrrpdn-eu02gzDCA1QQg" alt="Giovanni Frozza" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+          <div class="about-badge b1" data-i18n="about.badge1">🏆 Desenvolvedor Full-Stack</div>
+          <div class="about-badge b2" data-i18n="about.badge2">⚡ Java · React · Spring</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume" class="section">
+  <div class="wrap">
+    <div class="center-text reveal">
+      <div class="sec-tag"   data-i18n="resume.tag">My Journey</div>
+      <h2 class="sec-title" data-i18n="resume.title">Education &amp; Experience</h2>
+    </div>
+    <div class="resume-cols">
+      <div class="reveal">
+        <div class="col-label"><div class="col-label-bar"></div><span data-i18n="resume.exp">Work Experience</span></div>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div>
+              <div class="tl-period">mar 2025 — Presente</div>
+              <div class="tl-role"   data-i18n="resume.e1.role">Desenvolvedor Full-Stack</div>
+              <div class="tl-place"  data-i18n="resume.e1.place">DBC Company · Remoto</div>
+              <div class="tl-desc"   data-i18n="resume.e1.desc">Desenvolvimento full-stack com Spring Boot, React e outras tecnologias em projetos de clientes variados.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div>
+              <div class="tl-period">jan 2023 — mar 2025</div>
+              <div class="tl-role"  data-i18n="resume.e2.role">Desenvolvedor de Software</div>
+              <div class="tl-place" data-i18n="resume.e2.place">Olostech · Tempo Integral · Remoto</div>
+              <div class="tl-desc"  data-i18n="resume.e2.desc">Desenvolvimento de sistemas com HTML, JavaScript e demais tecnologias do stack da empresa.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div>
+              <div class="tl-period">mai 2021 — dez 2022</div>
+              <div class="tl-role"  data-i18n="resume.e3.role">Desenvolvedor de Sistemas · Estagiário</div>
+              <div class="tl-place" data-i18n="resume.e3.place">DBC Company · Remoto</div>
+              <div class="tl-desc"  data-i18n="resume.e3.desc">Iniciou como estagiário no programa Vem Ser DBC (Java, Spring, React Native, Docker) e evoluiu para desenvolvedor full-time com Java, Spring Boot, ASP.NET MVC, Oracle e PostgreSQL.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="col-label"><div class="col-label-bar"></div><span data-i18n="resume.edu">Education</span></div>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div>
+              <div class="tl-period">Em andamento</div>
+              <div class="tl-role"  data-i18n="resume.d1.role">Pós-Graduação em Finanças, Investimentos e Banking</div>
+              <div class="tl-place" data-i18n="resume.d1.place">Em curso</div>
+              <div class="tl-desc"  data-i18n="resume.d1.desc">Especialização em finanças e mercado de capitais, complementando a formação técnica com visão de negócios e mercado financeiro.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div>
+              <div class="tl-period">2018 — 2025</div>
+              <div class="tl-role"  data-i18n="resume.d2.role">Bacharelado em Engenharia de Software</div>
+              <div class="tl-place" data-i18n="resume.d2.place">PUCRS — Porto Alegre</div>
+              <div class="tl-desc"  data-i18n="resume.d2.desc">Formação sólida em algoritmos, arquitetura de sistemas, engenharia de software e desenvolvimento de aplicações.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="center-text reveal">
+      <div class="sec-tag"   data-i18n="svc.tag">What I Offer</div>
+      <h2 class="sec-title" data-i18n="svc.title">My Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">01</div>
+        <div class="svc-icon">💻</div>
+        <div class="svc-title" data-i18n="svc.s1.title">Desenvolvimento Web Full-Stack</div>
+        <div class="svc-desc"  data-i18n="svc.s1.desc">Criação de aplicações web completas — do banco de dados ao front-end — com Java/Spring Boot no back e React no front, entregando soluções robustas e escaláveis.</div>
+        <a href="#contact" class="svc-link" data-i18n="svc.link">Fale Comigo <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.07s">
+        <div class="svc-num">02</div>
+        <div class="svc-icon">📱</div>
+        <div class="svc-title" data-i18n="svc.s2.title">Aplicações Mobile</div>
+        <div class="svc-desc"  data-i18n="svc.s2.desc">Desenvolvimento de apps mobile com React Native, cobrindo iOS e Android com uma única base de código eficiente e interfaces modernas.</div>
+        <a href="#contact" class="svc-link" data-i18n="svc.link">Fale Comigo <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.14s">
+        <div class="svc-num">03</div>
+        <div class="svc-icon">⚙️</div>
+        <div class="svc-title" data-i18n="svc.s3.title">APIs &amp; Back-End</div>
+        <div class="svc-desc"  data-i18n="svc.s3.desc">Criação de APIs RESTful sólidas com Java e Spring Boot, integração com bancos Oracle e PostgreSQL, autenticação, segurança e deploy em ambientes cloud.</div>
+        <a href="#contact" class="svc-link" data-i18n="svc.link">Fale Comigo <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.21s">
+        <div class="svc-num">04</div>
+        <div class="svc-icon">🏗️</div>
+        <div class="svc-title" data-i18n="svc.s4.title">Sistemas Legados &amp; Modernização</div>
+        <div class="svc-desc"  data-i18n="svc.s4.desc">Experiência com sistemas legados como ColdFusion e ASP Clássico, permitindo manutenção e evolução de stacks mais antigos com segurança e qualidade.</div>
+        <a href="#contact" class="svc-link" data-i18n="svc.link">Fale Comigo <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="section">
+  <div class="wrap">
+    <div class="center-text reveal">
+      <div class="sec-tag"   data-i18n="pf.tag">My Work</div>
+      <h2 class="sec-title" data-i18n="pf.title">Featured Projects</h2>
+    </div>
+    <div class="pf-grid">
+      <div class="pf-card reveal">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#041022,#072040);">
+          <img src="logo.svg" style="width:130px;height:auto;display:block;"/>
+          <div class="pf-overlay"><a href="#contact" class="btn btn-cyan" style="font-size:12px;padding:9px 20px;" data-i18n="pf.view">Ver Projeto</a></div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat"   data-i18n="pf.p1.cat">Web · Mobile · Gestão</div>
+          <div class="pf-title" data-i18n="pf.p1.title">Conexão Treinamento</div>
+          <div class="pf-desc"  data-i18n="pf.p1.desc">Agenda e sistema de gerenciamento completo para academia personalizada, disponível como app mobile e versão web.</div>
+          <div class="pf-tags"><span class="pf-tag">React</span><span class="pf-tag">Java</span><span class="pf-tag">PostgreSQL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="center-text reveal">
+      <div class="sec-tag"   data-i18n="contact.tag">Get In Touch</div>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📧</div>
+          <div><div class="cinfo-label" data-i18n="contact.emailLabel">Email</div><div class="cinfo-val">giovannifrozza470@gmail.com</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📍</div>
+          <div><div class="cinfo-label" data-i18n="contact.locLabel">Localização</div><div class="cinfo-val">Porto Alegre, RS — Brasil</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📱</div>
+          <div><div class="cinfo-label" data-i18n="contact.availLabel">WhatsApp</div><div class="cinfo-val">(51) 99697-7727</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">⏰</div>
+          <div><div class="cinfo-label" data-i18n="contact.availLabel2">Disponibilidade</div><div class="cinfo-val" data-i18n="contact.availVal">Aberto a novos projetos</div></div>
+        </div>
+        <div class="cinfo-item" style="margin-top:8px;padding-top:16px;border-top:1px solid var(--border);">
+          <div class="cinfo-icon">🏢</div>
+          <div>
+            <div class="cinfo-label">Empresa</div>
+            <div class="cinfo-val" style="font-weight:600;">Giosystems Serviços LTDA</div>
+            <div class="cinfo-val" style="font-size:12px;color:var(--muted);margin-top:2px;">CNPJ: 59.894.880/0001-30</div>
+          </div>
+        </div>
+        <div class="cinfo-socials">
+          <a href="https://www.linkedin.com/in/giovannifrozza/" target="_blank" class="social-link" title="LinkedIn"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/giovannifrozza/" target="_blank" class="social-link" title="Instagram"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+          <a href="https://wa.me/5551996977727" target="_blank" class="social-link" title="WhatsApp"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+
+      <form class="form reveal" style="transition-delay:.12s" onsubmit="handleForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="contact.f.name">Your Name</label>
+            <input type="text" data-i18n-ph="contact.f.namePh" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="contact.f.email">Your Email</label>
+            <input type="email" data-i18n-ph="contact.f.emailPh" placeholder="john@company.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="contact.f.subject">Subject</label>
+          <input type="text" data-i18n-ph="contact.f.subjectPh" placeholder="Project Discussion" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="contact.f.budget">Budget Range</label>
+          <select>
+            <option value="" data-i18n="contact.f.budgetPh">Select your budget range</option>
+            <option data-i18n="contact.f.b1">Under $1,000</option>
+            <option data-i18n="contact.f.b2">$1,000 – $5,000</option>
+            <option data-i18n="contact.f.b3">$5,000 – $15,000</option>
+            <option data-i18n="contact.f.b4">$15,000 – $50,000</option>
+            <option data-i18n="contact.f.b5">Over $50,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="contact.f.message">Message</label>
+          <textarea rows="5" data-i18n-ph="contact.f.messagePh" placeholder="Tell me about your project, goals, and timeline..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-cyan" style="width:100%;justify-content:center;">
+          <span data-i18n="contact.f.send">Send Message</span>
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+        </button>
+        <div id="form-ok" style="display:none;text-align:center;color:#39ff14;font-size:14px;padding:14px;border:1px solid rgba(57,255,20,.2);border-radius:8px;background:rgba(57,255,20,.05);" data-i18n="contact.f.success">
+          ✓ Message sent! I'll reply within 24 hours.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#hero" class="footer-logo">Gio<em>systems</em></a>
+    <div class="footer-links-row">
+      <a href="#about"        data-i18n="nav.about">About</a>
+      <a href="#resume"       data-i18n="nav.resume">Resume</a>
+      <a href="#services"     data-i18n="nav.services">Services</a>
+      <a href="#portfolio"    data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#contact"      data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 <span>Giosystems Serviços LTDA</span>. <span data-i18n="footer.rights">All Rights Reserved.</span></div>
+  </div>
+</footer>
+
+<script>
+/* ── TRANSLATIONS ─────────────────────────────────────────── */
+const LANG = {
+  en: {
+    'nav.about':        'About',
+    'nav.resume':       'Resume',
+    'nav.services':     'Services',
+    'nav.portfolio':    'Portfolio',
+    'nav.contact':      'Contact',
+    'nav.hire':         'Hire Me',
+
+    'hero.role1':   'Full-Stack Developer',
+    'hero.role2':   'Software Engineer',
+    'hero.role3':   'Java · Spring Boot',
+    'hero.cv':      'View My CV',
+    'hero.contact': 'Contact Me',
+    'hero.scroll':  'Scroll',
+
+    'about.tag':   'About Me',
+    'about.title': 'Hello! I\'m a Full-Stack<br/>Developer &amp; Software Engineer',
+    'about.sub':   'Code that solves real problems',
+    'about.p1':    'I\'m 29 years old and have been working as a software developer for 5 years, also taking on freelance projects on demand. I hold a degree in Software Engineering from PUCRS.',
+    'about.p2':    'I work with full-stack development — Java/Spring Boot on the back-end and React on the front-end — with experience across diverse stacks including ColdFusion, Classic ASP, Oracle and PostgreSQL databases. I recently delivered <strong style="color:var(--cyan)">Conexão Treinamento</strong>, a complete web application for gyms featuring student scheduling, financial control, and reporting modules.',
+    'about.stat1': 'Years in<br/>Development',
+    'about.stat2': 'Technologies<br/>Mastered',
+    'about.stat3': 'Projects<br/>Delivered',
+    'about.badge1':'🏆 Full-Stack Developer',
+    'about.badge2':'⚡ Java · React · Spring',
+
+    'resume.tag':   'My Journey',
+    'resume.title': 'Education &amp; Experience',
+    'resume.exp':   'Work Experience',
+    'resume.edu':   'Education',
+    'resume.e1.role':  'Full-Stack Developer',
+    'resume.e1.place': 'DBC Company · Remote',
+    'resume.e1.desc':  'Full-stack development with Spring Boot, React and other technologies across multiple client projects.',
+    'resume.e2.role':  'Software Developer',
+    'resume.e2.place': 'Olostech · Full-time · Remote',
+    'resume.e2.desc':  'Systems development using HTML, JavaScript and the company\'s tech stack.',
+    'resume.e3.role':  'Systems Developer · Intern',
+    'resume.e3.place': 'DBC Company · Remote',
+    'resume.e3.desc':  'Started as an intern in the Vem Ser DBC program (Java, Spring, React Native, Docker) and grew into a full-time developer with Java, Spring Boot, ASP.NET MVC, Oracle and PostgreSQL.',
+    'resume.d1.role':  'Postgraduate in Finance, Investments & Banking',
+    'resume.d1.place': 'In progress',
+    'resume.d1.desc':  'Specialization in finance and capital markets, complementing technical background with business and financial market insights.',
+    'resume.d2.role':  'B.Sc. Software Engineering',
+    'resume.d2.place': 'PUCRS — Porto Alegre',
+    'resume.d2.desc':  'Solid foundation in algorithms, systems architecture, software engineering and application development.',
+
+    'svc.tag':   'What I Offer',
+    'svc.title': 'My Services',
+    'svc.link':  'Get in Touch',
+    'svc.s1.title': 'Full-Stack Web Development',
+    'svc.s1.desc':  'End-to-end web applications — from database to front-end — with Java/Spring Boot on the back and React on the front, delivering robust and scalable solutions.',
+    'svc.s2.title': 'Mobile Applications',
+    'svc.s2.desc':  'Mobile app development with React Native, covering iOS and Android with a single efficient codebase and modern interfaces.',
+    'svc.s3.title': 'APIs & Back-End',
+    'svc.s3.desc':  'Building solid RESTful APIs with Java and Spring Boot, Oracle and PostgreSQL integration, authentication, security, and cloud deployment.',
+    'svc.s4.title': 'Legacy Systems & Modernization',
+    'svc.s4.desc':  'Experience with legacy systems like ColdFusion and Classic ASP, enabling maintenance and evolution of older stacks safely and with quality.',
+
+    'pf.tag':   'My Work',
+    'pf.title': 'Featured Projects',
+    'pf.view':  'View Project',
+    'pf.p1.cat':   'Web · Mobile · Management',
+    'pf.p1.title': 'Conexão Treinamento',
+    'pf.p1.desc':  'Scheduling and full management system for a personalized gym, available as both a mobile app and web version.',
+
+
+
+    'contact.tag':        'Get In Touch',
+    'contact.emailLabel': 'Email',
+    'contact.locLabel':   'Location',
+    'contact.availLabel': 'WhatsApp',
+    'contact.availLabel2':'Availability',
+    'contact.availVal':   'Open to new projects',
+    'contact.f.name':      'Your Name',
+    'contact.f.namePh':    'John Doe',
+    'contact.f.email':     'Your Email',
+    'contact.f.emailPh':   'john@company.com',
+    'contact.f.subject':   'Subject',
+    'contact.f.subjectPh': 'Project Discussion',
+    'contact.f.budget':    'Budget Range',
+    'contact.f.budgetPh':  'Select your budget range',
+    'contact.f.b1': 'Under $1,000',
+    'contact.f.b2': '$1,000 – $5,000',
+    'contact.f.b3': '$5,000 – $15,000',
+    'contact.f.b4': '$15,000 – $50,000',
+    'contact.f.b5': 'Over $50,000',
+    'contact.f.message':   'Message',
+    'contact.f.messagePh': 'Tell me about your project, goals, and timeline...',
+    'contact.f.send':    'Send Message',
+    'contact.f.success': "✓ Message sent! I'll reply within 24 hours.",
+
+    'footer.rights': 'All Rights Reserved.',
+  },
+
+  pt: {
+    'nav.about':        'Sobre',
+    'nav.resume':       'Currículo',
+    'nav.services':     'Serviços',
+    'nav.portfolio':    'Portfólio',
+    'nav.contact':      'Contato',
+    'nav.hire':         'Contratar',
+
+    'hero.role1':   'Desenvolvedor Full-Stack',
+    'hero.role2':   'Engenheiro de Software',
+    'hero.role3':   'Java · Spring Boot',
+    'hero.cv':      'Ver meu Currículo',
+    'hero.contact': 'Fale Comigo',
+    'hero.scroll':  'Rolar',
+
+    'about.tag':   'Sobre Mim',
+    'about.title': 'Olá! Sou Desenvolvedor<br/>Full-Stack &amp; Engenheiro de Software',
+    'about.sub':   'Código que resolve problemas reais',
+    'about.p1':    'Tenho 29 anos e trabalho como desenvolvedor de software há 5 anos, atuando também como autônomo em projetos sob demanda. Sou graduado em Engenharia de Software pela PUCRS.',
+    'about.p2':    'Trabalho com desenvolvimento full-stack — Java/Spring Boot no back-end e React no front-end — com experiência em diversas stacks, incluindo ColdFusion, ASP Clássico, bancos Oracle e PostgreSQL. Recentemente entreguei o <strong style="color:var(--cyan)">Conexão Treinamento</strong>, uma aplicação web completa para academias com módulos de agendamento de alunos, controle financeiro e relatórios.',
+    'about.stat1': 'Anos em<br/>Desenvolvimento',
+    'about.stat2': 'Tecnologias<br/>Dominadas',
+    'about.stat3': 'Projetos<br/>Entregues',
+    'about.badge1':'🏆 Desenvolvedor Full-Stack',
+    'about.badge2':'⚡ Java · React · Spring',
+
+    'resume.tag':   'Minha Trajetória',
+    'resume.title': 'Educação &amp; Experiência',
+    'resume.exp':   'Experiência Profissional',
+    'resume.edu':   'Educação',
+    'resume.e1.role':  'Desenvolvedor Full-Stack',
+    'resume.e1.place': 'DBC Company · Remoto',
+    'resume.e1.desc':  'Desenvolvimento full-stack com Spring Boot, React e outras tecnologias em projetos de clientes variados.',
+    'resume.e2.role':  'Desenvolvedor de Software',
+    'resume.e2.place': 'Olostech · Tempo Integral · Remoto',
+    'resume.e2.desc':  'Desenvolvimento de sistemas com HTML, JavaScript e demais tecnologias do stack da empresa.',
+    'resume.e3.role':  'Desenvolvedor de Sistemas · Estagiário',
+    'resume.e3.place': 'DBC Company · Remoto',
+    'resume.e3.desc':  'Iniciou como estagiário no programa Vem Ser DBC (Java, Spring, React Native, Docker) e evoluiu para desenvolvedor full-time com Java, Spring Boot, ASP.NET MVC, Oracle e PostgreSQL.',
+    'resume.d1.role':  'Pós-Graduação em Finanças, Investimentos e Banking',
+    'resume.d1.place': 'Em andamento',
+    'resume.d1.desc':  'Especialização em finanças e mercado de capitais, complementando a formação técnica com visão de negócios e mercado financeiro.',
+    'resume.d2.role':  'Bacharelado em Engenharia de Software',
+    'resume.d2.place': 'PUCRS — Porto Alegre',
+    'resume.d2.desc':  'Formação sólida em algoritmos, arquitetura de sistemas, engenharia de software e desenvolvimento de aplicações.',
+
+    'svc.tag':   'O Que Ofereço',
+    'svc.title': 'Meus Serviços',
+    'svc.link':  'Fale Comigo',
+    'svc.s1.title': 'Desenvolvimento Web Full-Stack',
+    'svc.s1.desc':  'Criação de aplicações web completas — do banco de dados ao front-end — com Java/Spring Boot no back e React no front, entregando soluções robustas e escaláveis.',
+    'svc.s2.title': 'Aplicações Mobile',
+    'svc.s2.desc':  'Desenvolvimento de apps mobile com React Native, cobrindo iOS e Android com uma única base de código eficiente e interfaces modernas.',
+    'svc.s3.title': 'APIs &amp; Back-End',
+    'svc.s3.desc':  'Criação de APIs RESTful sólidas com Java e Spring Boot, integração com bancos Oracle e PostgreSQL, autenticação, segurança e deploy em ambientes cloud.',
+    'svc.s4.title': 'Sistemas Legados &amp; Modernização',
+    'svc.s4.desc':  'Experiência com sistemas legados como ColdFusion e ASP Clássico, permitindo manutenção e evolução de stacks mais antigos com segurança e qualidade.',
+
+    'pf.tag':   'Meu Trabalho',
+    'pf.title': 'Projetos em Destaque',
+    'pf.view':  'Ver Projeto',
+    'pf.p1.cat':   'Web · Mobile · Gestão',
+    'pf.p1.title': 'Conexão Treinamento',
+    'pf.p1.desc':  'Agenda e sistema de gerenciamento completo para academia personalizada, disponível como app mobile e versão web.',
+
+
+
+    'contact.tag':        'Entre em Contato',
+    'contact.emailLabel': 'E-mail',
+    'contact.locLabel':   'Localização',
+    'contact.availLabel': 'WhatsApp',
+    'contact.availLabel2':'Disponibilidade',
+    'contact.availVal':   'Aberto a novos projetos',
+    'contact.f.name':      'Seu Nome',
+    'contact.f.namePh':    'João Silva',
+    'contact.f.email':     'Seu E-mail',
+    'contact.f.emailPh':   'joao@empresa.com',
+    'contact.f.subject':   'Assunto',
+    'contact.f.subjectPh': 'Discussão de Projeto',
+    'contact.f.budget':    'Faixa de Orçamento',
+    'contact.f.budgetPh':  'Selecione sua faixa de orçamento',
+    'contact.f.b1': 'Menos de $1.000',
+    'contact.f.b2': '$1.000 – $5.000',
+    'contact.f.b3': '$5.000 – $15.000',
+    'contact.f.b4': '$15.000 – $50.000',
+    'contact.f.b5': 'Acima de $50.000',
+    'contact.f.message':   'Mensagem',
+    'contact.f.messagePh': 'Fale sobre seu projeto, objetivos e prazo...',
+    'contact.f.send':    'Enviar Mensagem',
+    'contact.f.success': '✓ Mensagem enviada! Responderei em até 24 horas.',
+
+    'footer.rights': 'Todos os Direitos Reservados.',
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  const dict = LANG[lang];
+
+  // update html lang attr
+  document.getElementById('root').lang = lang;
+
+  // toggle active button
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+
+  // update text content
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  // update placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+  });
+
+  // save preference
+  try { localStorage.setItem('lang', lang); } catch(e){}
+}
+
+// restore saved preference
+(function() {
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'pt') setLang('pt');
+  } catch(e){}
+})();
+
+/* ── Particle Canvas ─────────────────────────────────────── */
+(function () {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, pts = [], mouse = { x: -9999, y: -9999 };
+  const N = 110;
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  function rnd(a, b) { return Math.random() * (b - a) + a; }
+  function make() {
+    return { x: rnd(0,W), y: rnd(0,H), vx: rnd(-.25,.25), vy: rnd(-.25,.25), r: rnd(.8,2.2), a: rnd(.15,.55), c: Math.random() > .6 ? '0,212,255' : '57,255,20' };
+  }
+  function init() { pts = []; for (let i = 0; i < N; i++) pts.push(make()); }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach((p, i) => {
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.sqrt(dx*dx+dy*dy);
+      if (d < 90) { p.vx += dx/d*.25; p.vy += dy/d*.25; }
+      p.vx *= .99; p.vy *= .99;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${p.c},${p.a})`; ctx.fill();
+      for (let j = i+1; j < pts.length; j++) {
+        const q = pts[j], dd = Math.hypot(p.x-q.x, p.y-q.y);
+        if (dd < 110) {
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle = `rgba(${p.c},${(1-dd/110)*.12})`; ctx.lineWidth = .5; ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('resize', () => { resize(); init(); });
+  resize(); init(); draw();
+})();
+
+/* ── Nav scroll ──────────────────────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+/* ── Hamburger ───────────────────────────────────────────── */
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('nav-menu').classList.toggle('open');
+});
+document.querySelectorAll('.nav-menu a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('nav-menu').classList.remove('open'));
+});
+
+/* ── Reveal on scroll ────────────────────────────────────── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ── Active nav link ─────────────────────────────────────── */
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
+  document.querySelectorAll('.nav-menu a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--white)' : '';
+  });
+});
+
+/* ── Contact form ────────────────────────────────────────── */
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.querySelector('span').textContent = currentLang === 'pt' ? 'Enviando…' : 'Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.style.display = 'none';
+    const ok = document.getElementById('form-ok');
+    ok.textContent = LANG[currentLang]['contact.f.success'];
+    ok.style.display = 'block';
+  }, 1200);
+}
+</script>
+</body>
+</html>
