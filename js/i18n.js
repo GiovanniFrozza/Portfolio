@@ -78,6 +78,8 @@ const LANG = {
     'contact.f.success': "✓ Message sent! I'll reply within 24 hours.",
 
     'footer.rights': 'All Rights Reserved.',
+
+    'page.title': 'Giovanni Frozza — Full-Stack Developer',
   },
 
   pt: {
@@ -159,10 +161,12 @@ const LANG = {
     'contact.f.success': '✓ Mensagem enviada! Responderei em até 24 horas.',
 
     'footer.rights': 'Todos os Direitos Reservados.',
+
+    'page.title': 'Giovanni Frozza — Desenvolvedor Full-Stack',
   }
 };
 
-let currentLang = 'en';
+let currentLang = 'pt';
 
 function setLang(lang) {
   currentLang = lang;
@@ -183,14 +187,16 @@ function setLang(lang) {
     if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
   });
 
+  if (dict['page.title'] !== undefined) document.title = dict['page.title'];
+
   try { localStorage.setItem('lang', lang); } catch(e){}
 }
 
 (function() {
   try {
     const saved = localStorage.getItem('lang');
-    setLang(saved === 'pt' ? 'pt' : 'en');
+    setLang(saved === 'en' ? 'en' : 'pt');
   } catch(e){
-    setLang('en');
+    setLang('pt');
   }
 })();

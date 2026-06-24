@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="root">
+<html lang="pt" id="root">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,17 +31,17 @@
       </svg>
     </a>
     <ul class="nav-menu" id="nav-menu">
-      <li><a href="#about"        data-i18n="nav.about">About</a></li>
-      <li><a href="#resume"       data-i18n="nav.resume">Resume</a></li>
-      <li><a href="#services"     data-i18n="nav.services">Services</a></li>
-      <li><a href="#portfolio"    data-i18n="nav.portfolio">Portfolio</a></li>
-      <li><a href="#contact"      data-i18n="nav.contact">Contact</a></li>
-      <li><a href="#contact" class="nav-hire" data-i18n="nav.hire">Hire Me</a></li>
+      <li><a href="#about"        data-i18n="nav.about">Sobre</a></li>
+      <li><a href="#resume"       data-i18n="nav.resume">Currículo</a></li>
+      <li><a href="#services"     data-i18n="nav.services">Serviços</a></li>
+      <li><a href="#portfolio"    data-i18n="nav.portfolio">Portfólio</a></li>
+      <li><a href="#contact"      data-i18n="nav.contact">Contato</a></li>
+      <li><a href="#contact" class="nav-hire" data-i18n="nav.hire">Contratar</a></li>
     </ul>
     <div class="nav-right">
       <div class="lang-toggle">
-        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <button class="lang-btn"        id="btn-pt" onclick="setLang('pt')">PT</button>
+        <button class="lang-btn"        id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn active" id="btn-pt" onclick="setLang('pt')">PT</button>
       </div>
       <div class="hamburger" id="hamburger">
         <span></span><span></span><span></span>
@@ -56,15 +56,15 @@
       <div class="avatar-zone">
         <div class="av-ring r2"></div>
         <div class="av-ring r1"></div>
-        <div class="av-img"><img src="https://media.licdn.com/dms/image/v2/D4D03AQGsSF6nUgj4ZQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1718314116631?e=1777507200&v=beta&t=pHXA4nxVcKVyWKDSpf5cCXGwrrpdn-eu02gzDCA1QQg" alt="Giovanni Frozza" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
+        <div class="av-img"><img src="profile_photo.jpg" alt="Giovanni Frozza" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
       </div>
 
       <h1 class="hero-name"><span>Giovanni Frozza</span></h1>
 
       <div class="hero-role">
-        <span data-i18n="hero.role1">Full-Stack Developer</span>
+        <span data-i18n="hero.role1">Desenvolvedor Full-Stack</span>
         <span class="role-sep"></span>
-        <span data-i18n="hero.role2">Software Engineer</span>
+        <span data-i18n="hero.role2">Engenheiro de Software</span>
         <span class="role-sep"></span>
         <span data-i18n="hero.role3">Java · Spring Boot</span>
       </div>
@@ -81,11 +81,11 @@
       </div>
 
       <div class="hero-btns">
-        <a href="#" class="btn btn-cyan">
+        <a href="curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
-          <span data-i18n="hero.cv">View My CV</span>
+          <span data-i18n="hero.cv">Ver meu Currículo</span>
         </a>
-        <a href="#contact" class="btn btn-outline" data-i18n="hero.contact">Contact Me</a>
+        <a href="#contact" class="btn btn-outline" data-i18n="hero.contact">Fale Comigo</a>
       </div>
 
       <div class="hero-socials">
@@ -97,7 +97,7 @@
   </div>
   <div class="scroll-hint">
     <div class="scroll-dot"></div>
-    <span data-i18n="hero.scroll">Scroll</span>
+    <span data-i18n="hero.scroll">Rolar</span>
   </div>
 </section>
 
@@ -105,7 +105,7 @@
   <div class="wrap">
     <div class="about-grid">
       <div class="reveal">
-        <div class="sec-tag"   data-i18n="about.tag">About Me</div>
+        <div class="sec-tag"   data-i18n="about.tag">Sobre Mim</div>
         <h2 class="sec-title" data-i18n="about.title">Olá! Sou Giovanni,<br/>desenvolvedor Full-Stack</h2>
         <div class="about-text">
           <p data-i18n="about.p1">Desenvolvedor Full-Stack e Engenheiro de Software (PUCRS) com 5 anos de experiência na criação de soluções web sob medida. Especialista no ecossistema Java/Spring Boot e React, possuo também conhecimento em bancos de dados (Oracle, PostgreSQL) e manutenção de sistemas legados. Atuo com autonomia no ciclo completo de desenvolvimento, entregando plataformas práticas e orientadas a resultados, como o sistema de gestão <strong style="color:var(--cyan)">Conexão Treinamento</strong>, focado na otimização operacional e financeira de academias.</p>
@@ -142,12 +142,12 @@
 <section id="resume" class="section">
   <div class="wrap">
     <div class="center-text reveal">
-      <div class="sec-tag"   data-i18n="resume.tag">My Journey</div>
-      <h2 class="sec-title" data-i18n="resume.title">Education &amp; Experience</h2>
+      <div class="sec-tag"   data-i18n="resume.tag">Minha Trajetória</div>
+      <h2 class="sec-title" data-i18n="resume.title">Educação &amp; Experiência</h2>
     </div>
     <div class="resume-cols">
       <div class="reveal">
-        <div class="col-label"><div class="col-label-bar"></div><span data-i18n="resume.exp">Work Experience</span></div>
+        <div class="col-label"><div class="col-label-bar"></div><span data-i18n="resume.exp">Experiência Profissional</span></div>
         <div class="tl">
           <div class="tl-item">
             <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
@@ -179,14 +179,14 @@
         </div>
       </div>
       <div class="reveal" style="transition-delay:.1s">
-        <div class="col-label"><div class="col-label-bar"></div><span data-i18n="resume.edu">Education</span></div>
+        <div class="col-label"><div class="col-label-bar"></div><span data-i18n="resume.edu">Educação</span></div>
         <div class="tl">
           <div class="tl-item">
             <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
             <div>
               <div class="tl-period">Em andamento</div>
               <div class="tl-role"  data-i18n="resume.d1.role">Pós-Graduação em Finanças, Investimentos e Banking</div>
-              <div class="tl-place" data-i18n="resume.d1.place">Em curso</div>
+              <div class="tl-place" data-i18n="resume.d1.place">Em andamento</div>
               <div class="tl-desc"  data-i18n="resume.d1.desc">Especialização em finanças e mercado de capitais, complementando a formação técnica com visão de negócios e mercado financeiro.</div>
             </div>
           </div>
@@ -208,8 +208,8 @@
 <section id="services" class="section">
   <div class="wrap">
     <div class="center-text reveal">
-      <div class="sec-tag"   data-i18n="svc.tag">What I Offer</div>
-      <h2 class="sec-title" data-i18n="svc.title">My Services</h2>
+      <div class="sec-tag"   data-i18n="svc.tag">O Que Ofereço</div>
+      <h2 class="sec-title" data-i18n="svc.title">Meus Serviços</h2>
     </div>
     <div class="services-grid">
       <div class="svc-card reveal">
@@ -247,8 +247,8 @@
 <section id="portfolio" class="section">
   <div class="wrap">
     <div class="center-text reveal">
-      <div class="sec-tag"   data-i18n="pf.tag">My Work</div>
-      <h2 class="sec-title" data-i18n="pf.title">Featured Projects</h2>
+      <div class="sec-tag"   data-i18n="pf.tag">Meu Trabalho</div>
+      <h2 class="sec-title" data-i18n="pf.title">Projetos em Destaque</h2>
     </div>
     <div class="pf-grid">
       <div class="pf-card reveal">
@@ -270,13 +270,13 @@
 <section id="contact" class="section">
   <div class="wrap">
     <div class="center-text reveal">
-      <div class="sec-tag" data-i18n="contact.tag">Get In Touch</div>
+      <div class="sec-tag" data-i18n="contact.tag">Entre em Contato</div>
     </div>
     <div class="contact-grid">
       <div class="reveal">
         <div class="cinfo-item">
           <div class="cinfo-icon">📧</div>
-          <div><div class="cinfo-label" data-i18n="contact.emailLabel">Email</div><div class="cinfo-val">giovannifrozza470@gmail.com</div></div>
+          <div><div class="cinfo-label" data-i18n="contact.emailLabel">E-mail</div><div class="cinfo-val">giovannifrozza470@gmail.com</div></div>
         </div>
         <div class="cinfo-item">
           <div class="cinfo-icon">📍</div>
@@ -304,28 +304,28 @@
       <form class="form reveal" style="transition-delay:.12s" onsubmit="handleForm(event)">
         <div class="form-row">
           <div class="form-group">
-            <label data-i18n="contact.f.name">Your Name</label>
-            <input type="text" name="name" data-i18n-ph="contact.f.namePh" placeholder="John Doe" required />
+            <label data-i18n="contact.f.name">Seu Nome</label>
+            <input type="text" name="name" data-i18n-ph="contact.f.namePh" placeholder="João Silva" required />
           </div>
           <div class="form-group">
-            <label data-i18n="contact.f.email">Your Email</label>
-            <input type="email" name="email" data-i18n-ph="contact.f.emailPh" placeholder="john@company.com" required />
+            <label data-i18n="contact.f.email">Seu E-mail</label>
+            <input type="email" name="email" data-i18n-ph="contact.f.emailPh" placeholder="joao@empresa.com" required />
           </div>
         </div>
         <div class="form-group">
-          <label data-i18n="contact.f.subject">Subject</label>
-          <input type="text" name="subject" data-i18n-ph="contact.f.subjectPh" placeholder="Project Discussion" required />
+          <label data-i18n="contact.f.subject">Assunto</label>
+          <input type="text" name="subject" data-i18n-ph="contact.f.subjectPh" placeholder="Discussão de Projeto" required />
         </div>
         <div class="form-group">
-          <label data-i18n="contact.f.message">Message</label>
-          <textarea name="message" rows="5" data-i18n-ph="contact.f.messagePh" placeholder="Tell me about your project, goals, and timeline..." required></textarea>
+          <label data-i18n="contact.f.message">Mensagem</label>
+          <textarea name="message" rows="5" data-i18n-ph="contact.f.messagePh" placeholder="Fale sobre seu projeto, objetivos e prazo..." required></textarea>
         </div>
         <button type="submit" class="btn btn-cyan" style="width:100%;justify-content:center;">
-          <span data-i18n="contact.f.send">Send Message</span>
+          <span data-i18n="contact.f.send">Enviar Mensagem</span>
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
         </button>
         <div id="form-ok" style="display:none;text-align:center;color:#39ff14;font-size:14px;padding:14px;border:1px solid rgba(57,255,20,.2);border-radius:8px;background:rgba(57,255,20,.05);" data-i18n="contact.f.success">
-          ✓ Message sent! I'll reply within 24 hours.
+          ✓ Mensagem enviada! Responderei em até 24 horas.
         </div>
       </form>
     </div>
@@ -349,13 +349,13 @@
       </svg>
     </a>
     <div class="footer-links-row">
-      <a href="#about"        data-i18n="nav.about">About</a>
-      <a href="#resume"       data-i18n="nav.resume">Resume</a>
-      <a href="#services"     data-i18n="nav.services">Services</a>
-      <a href="#portfolio"    data-i18n="nav.portfolio">Portfolio</a>
-      <a href="#contact"      data-i18n="nav.contact">Contact</a>
+      <a href="#about"        data-i18n="nav.about">Sobre</a>
+      <a href="#resume"       data-i18n="nav.resume">Currículo</a>
+      <a href="#services"     data-i18n="nav.services">Serviços</a>
+      <a href="#portfolio"    data-i18n="nav.portfolio">Portfólio</a>
+      <a href="#contact"      data-i18n="nav.contact">Contato</a>
     </div>
-    <div class="footer-copy">© 2026 <span>Giosystems Serviços LTDA</span>. <span data-i18n="footer.rights">All Rights Reserved.</span></div>
+    <div class="footer-copy">© 2026 <span>Giosystems Serviços LTDA</span>. <span data-i18n="footer.rights">Todos os Direitos Reservados.</span></div>
   </div>
 </footer>
 
